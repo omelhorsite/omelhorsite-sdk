@@ -2,7 +2,7 @@
 #
 # No npm token anywhere: npm trusts this workflow through GitHub's OIDC
 # ("trusted publishing", set once per package on npmjs.com under
-# Settings > Trusted Publisher: user afonsopc, this repository, workflow
+# Settings > Trusted Publisher: user omelhorsite, this repository, workflow
 # file publish.yml, no environment). npm adds the provenance statement by
 # itself when the repository is public.
 #

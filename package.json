@@ -33,6 +33,6 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/afonsopc/omelhorsite-sdk.git"
+    "url": "git+https://github.com/omelhorsite/omelhorsite-sdk.git"
   }
 }
