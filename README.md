@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="./docs/brand/logo.svg" width="84" alt="@omelhorsite/sdk">
+</p>
+
 # @omelhorsite/sdk
 
 [![npm](https://img.shields.io/npm/v/@omelhorsite/sdk)](https://www.npmjs.com/package/@omelhorsite/sdk)
@@ -8,6 +12,8 @@ browsers, Bun, Node 18+, React Native and Cloudflare Workers.
 One base URL for everything. Behind it the Drive and the chests are served by
 oms-storage and music by oms-music-backend, on the same routes; sign-in and
 tokens live at id.omelhorsite.pt (`idUrl`).
+
+## Installation
 
 ```sh
 bun add @omelhorsite/sdk
