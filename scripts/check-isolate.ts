@@ -91,6 +91,19 @@ const BANNED_GLOBALS: ReadonlyMap<string, string> = new Map([
   ["Bun", "Bun globals are host APIs. Anything they do belongs in packages/cli."],
 ]);
 
+/**
+ * Browser-only entries, and the globals each may use on top of the rules.
+ *
+ * `src/game/` is `@omelhorsite/sdk/game` and `oms.js`: it runs inside a game's
+ * iframe, never in a Worker, and is not reachable from the main entry. It
+ * still may not import a node builtin or read `process`, but it may write to
+ * `console`, because its `debug` option exists to do exactly that. Nothing is
+ * printed unless a game asks for it.
+ */
+const BROWSER_ONLY: ReadonlyArray<{ readonly prefix: string; readonly allowed: ReadonlySet<string> }> = [
+  { prefix: "src/game/", allowed: new Set(["console"]) },
+];
+
 /** `@omelhorsite/sdk`, derived from this file's own location rather than a cwd. */
 export function corePackageDir(): string {
   return decodeURIComponent(new URL("..", import.meta.url).pathname).replace(/\/$/, "");
@@ -208,6 +221,7 @@ function scanFile(
   // exists precisely to name `process` and `require` - so only its imports are
   // interesting, never its identifiers.
   const declarationsOnly = options.importsOnly === true || relative.endsWith(".d.ts");
+  const allowed = BROWSER_ONLY.find((entry) => relative.startsWith(entry.prefix))?.allowed;
 
   const record = (node: ts.Node, offendingText: string, reason: string): void => {
     const { line, character } = source.getLineAndCharacterOfPosition(node.getStart(source));
@@ -222,7 +236,7 @@ function scanFile(
     }
 
     if (!declarationsOnly && ts.isIdentifier(node) && isValueReference(node)) {
-      const reason = BANNED_GLOBALS.get(node.text);
+      const reason = allowed?.has(node.text) ? undefined : BANNED_GLOBALS.get(node.text);
       if (reason !== undefined) record(node, node.text, reason);
     }
 

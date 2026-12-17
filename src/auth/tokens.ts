@@ -110,6 +110,11 @@ export const OMS_SCOPES = [
   "llm",
   "blogs:read",
   "blogs:write",
+  // Playing a game: opening play sessions and unlocking achievements. A token
+  // only works for the game whose linked OAuth client minted it.
+  "games:play",
+  // Managing your published games.
+  "games:write",
 ] as const;
 
 /** One of {@link OMS_SCOPES}. */

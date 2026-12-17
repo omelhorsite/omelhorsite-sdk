@@ -24,6 +24,11 @@
     "extra_options": [],
     "custom": []
   },
+  "admin/games": {
+    "search": [],
+    "extra_options": [],
+    "custom": []
+  },
   "admin/jobs": {
     "search": [
       "id",
@@ -315,6 +320,16 @@
       "parent_id",
       "include_pending"
     ],
+    "custom": []
+  },
+  "games": {
+    "search": [],
+    "extra_options": [],
+    "custom": []
+  },
+  "games/mine": {
+    "search": [],
+    "extra_options": [],
     "custom": []
   },
   "group_chat_messages": {
