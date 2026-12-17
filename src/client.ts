@@ -22,6 +22,7 @@ import { ChestsNamespace } from "./resources/chests";
 import { ContentNamespace } from "./resources/content";
 import { DynamicQrsNamespace } from "./resources/dynamicQrs";
 import { FormsNamespace } from "./resources/forms";
+import { GamesNamespace } from "./resources/games/index";
 import { IpLookupNamespace } from "./resources/ipLookup";
 import { JobsNamespace } from "./resources/jobs";
 import { LibraryNamespace } from "./resources/library";
@@ -162,6 +163,8 @@ export class Oms {
   readonly chests: ChestsNamespace;
   /** Hosted forms and their submissions. */
   readonly forms: FormsNamespace;
+  /** Games and achievements: the catalogue, play sessions, and publishing. */
+  readonly games: GamesNamespace;
   /** Link-in-bio pages and their click statistics. */
   readonly linkTrees: LinkTreesNamespace;
   /** Background jobs: listing, polling and watching. There is no cancel. */
@@ -236,6 +239,7 @@ export class Oms {
     this.ipLookup = new IpLookupNamespace(this.http);
     this.chests = new ChestsNamespace(this.http);
     this.forms = new FormsNamespace(this.http);
+    this.games = new GamesNamespace(this.http);
     this.linkTrees = new LinkTreesNamespace(this.http);
     this.jobs = new JobsNamespace(this.http);
     this.quotas = new QuotasNamespace(this.http);

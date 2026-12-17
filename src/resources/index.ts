@@ -25,6 +25,7 @@ export * from "./chests";
 export * from "./content";
 export * from "./dynamicQrs";
 export * from "./forms";
+export * from "./games/index";
 export * from "./ipLookup";
 export * from "./jobs";
 export * from "./library";

@@ -32,6 +32,7 @@ import {
   NOTIFICATION_FILTER_COLUMNS,
   SPACE_INVADERS_GAME_FILTER_COLUMNS,
 } from "../src/resources/content";
+import { GAME_FILTER_COLUMNS } from "../src/resources/games/index";
 import { JOB_FILTER_COLUMNS } from "../src/resources/jobs";
 import {
   BOOK_ANNOTATION_FILTER_COLUMNS,
@@ -64,11 +65,12 @@ import { DEFAULT_CONTROLLERS_DIR, FIXTURE_PATH, MUSIC_CONTROLLERS_DIR } from "./
 
 const NONE: readonly string[] = [];
 
-/** Served by oms-storage (Go); no Ruby controller to compare with. */
-const GO_SERVED = new Set(["fs_nodes", "fs_grants", "chests", "chest_entries"]);
+/** Served in Go; no Ruby controller to compare with. */
+const GO_SERVED = new Set(["fs_nodes", "fs_grants", "chests", "chest_entries", "games", "games/mine", "admin/games"]);
 
 /** Resource path on the server, and what the SDK declares for it. */
 const RESOURCES: Record<string, { columns: readonly string[]; extra?: readonly string[] }> = {
+  "admin/games": { columns: GAME_FILTER_COLUMNS },
   "admin/jobs": { columns: ADMIN_JOB_FILTER_COLUMNS },
   "admin/llm_assignments": { columns: ADMIN_LLM_ASSIGNMENT_FILTER_COLUMNS },
   "admin/llm_models": { columns: ADMIN_LLM_MODEL_FILTER_COLUMNS },
@@ -80,6 +82,8 @@ const RESOURCES: Record<string, { columns: readonly string[]; extra?: readonly s
   books: { columns: BOOK_FILTER_COLUMNS, extra: BOOK_EXTRA_OPTION_KEYS },
   feedbacks: { columns: FEEDBACK_FILTER_COLUMNS },
   fs_grants: { columns: NONE },
+  games: { columns: GAME_FILTER_COLUMNS },
+  "games/mine": { columns: GAME_FILTER_COLUMNS },
   fs_nodes: { columns: FS_NODE_FILTER_COLUMNS, extra: FS_NODE_EXTRA_OPTION_KEYS },
   identities: { columns: LINKED_IDENTITY_FILTER_COLUMNS },
   jobs: { columns: JOB_FILTER_COLUMNS },

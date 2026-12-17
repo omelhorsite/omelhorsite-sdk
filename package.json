@@ -1,6 +1,6 @@
 {
   "name": "@omelhorsite/sdk",
-  "version": "0.21.0",
+  "version": "0.22.0",
   "description": "TypeScript SDK for the omelhorsite API. Isolate-safe: no node builtins, no environment access, no stdout.",
   "type": "module",
   "license": "UNLICENSED",
@@ -9,7 +9,12 @@
     ".": {
       "types": "./dist/types/index.d.ts",
       "default": "./dist/index.js"
-    }
+    },
+    "./game": {
+      "types": "./dist/types/game/index.d.ts",
+      "default": "./dist/game/index.js"
+    },
+    "./oms.js": "./dist/oms.js"
   },
   "types": "./dist/types/index.d.ts",
   "main": "./dist/index.js",
@@ -20,7 +25,8 @@
     "typecheck": "tsc --noEmit -p . && tsc --noEmit -p tsconfig.test.json",
     "check:isolate": "bun run scripts/check-isolate.ts",
     "test": "bun run check:isolate && bun test",
-    "build": "rm -rf dist && bun build src/index.ts --target node --format esm --outdir dist --external uqr && tsc -p tsconfig.build.json",
+    "build": "rm -rf dist && bun build src/index.ts --target node --format esm --outdir dist --external uqr && bun run build:game && tsc -p tsconfig.build.json",
+    "build:game": "bun build src/game/index.ts --target browser --format esm --outfile dist/game/index.js && bun build src/game/global.ts --target browser --format iife --minify --outfile dist/oms.js",
     "prepublishOnly": "bun run build",
     "typecheck:tests": "tsc --noEmit -p tsconfig.test.json"
   },

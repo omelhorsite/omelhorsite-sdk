@@ -73,6 +73,19 @@ describe("the scanner itself", () => {
     expect(found.map((v) => v.text).sort()).toEqual(["Buffer", "__dirname", "console", "process"]);
   });
 
+  test("the browser-only game entry may use console, and nothing else", async () => {
+    const dir = `${import.meta.dir}/.tmp-isolate-game-${crypto.randomUUID()}`;
+    await Bun.write(`${dir}/src/game/a.ts`, `export function f() {\n  console.info(process.env.X);\n}\n`);
+    await Bun.write(`${dir}/src/b.ts`, `export function g() {\n  console.info("x");\n}\n`);
+    await Bun.write(`${dir}/package.json`, JSON.stringify({ name: "s", dependencies: {} }));
+    try {
+      const found = findIsolateViolations(dir);
+      expect(found.map((v) => `${v.file}:${v.text}`).sort()).toEqual(["src/b.ts:console", "src/game/a.ts:process"]);
+    } finally {
+      await Bun.$`rm -rf ${dir}`.quiet();
+    }
+  });
+
   test("catches a node builtin arriving through a runtime dependency", async () => {
     // The hole the source scan alone leaves open, and the one a bundle check
     // cannot see: `bun build --target=browser` swallows this without a word.

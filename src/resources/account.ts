@@ -12,6 +12,7 @@ import { type ApiClient, Resource, buildFormData, readJson } from "../http";
 import { listQuery, paginate } from "../listing";
 import type { BASE_FILTER_COLUMNS, ListParams } from "../listing";
 import type { NotificationCategory, NotificationKind } from "./content/notifications";
+import type { GameAchievementsSummary } from "./games/types";
 import { objectStoreFetch } from "./storage/upload";
 import type {
   BaseRecord,
@@ -68,6 +69,8 @@ export interface User extends BaseRecord {
   readonly allowed_to_use_spotify?: boolean;
   /** Owner and administrators only: whether friends see this user's playback. */
   readonly share_listening?: boolean;
+  /** Owner and administrators only: whether others can see this user's achievements. */
+  readonly achievements_public?: boolean;
   /** Administrators only. */
   readonly last_seen_at?: Timestamp | null;
   /** Administrators only. */
@@ -87,6 +90,8 @@ export interface UserProfile extends User {
   readonly is_following: boolean;
   /** `created_at` again, as an explicit ISO-8601 string. */
   readonly member_since: Timestamp;
+  /** Game achievements, or `null` when the user keeps them private. */
+  readonly achievements?: GameAchievementsSummary | null;
 }
 
 /** One hit from {@link AccountNamespace.search}. Deliberately three fields. */
@@ -122,6 +127,13 @@ export interface UpdateAccountInput {
   readonly language?: string;
   /** Whether friends may see what you are listening to. */
   readonly shareListening?: boolean;
+  /** Whether others may see your game achievements. */
+  readonly achievementsPublic?: boolean;
+  /**
+   * Up to three achievements to feature on your profile, as `"<slug>/<key>"`.
+   * Empty shows the rarest ones.
+   */
+  readonly achievementsShowcase?: readonly string[];
 }
 
 /** One extension bucket of {@link AccountStorageUsage.top_extensions}. */
@@ -575,6 +587,8 @@ function updateBody(input: UpdateAccountInput): Record<string, unknown> {
     library_description: input.libraryDescription,
     language: input.language,
     share_listening: input.shareListening,
+    achievements_public: input.achievementsPublic,
+    achievements_showcase: input.achievementsShowcase,
   };
 }
 

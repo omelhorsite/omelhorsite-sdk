@@ -161,12 +161,15 @@ describe("public surface", () => {
       for (const star of modules.get(file)?.stars ?? []) walk(star);
     };
     walk(join(SRC, "index.ts"));
+    // `@omelhorsite/sdk/game` is a second entry; `game/global.ts` is the entry
+    // of the standalone `oms.js` bundle.
+    walk(join(SRC, "game/index.ts"));
 
     // `local/wordlist.ts` is deliberately not starred: `local/password.ts`
     // re-exports its single constant by name, and starring it as well would
     // make that name ambiguous and delete it from the barrel. `internal/` holds
     // helpers shared between resources that are not part of the public surface.
-    const exempt = new Set(["local/wordlist.ts"]);
+    const exempt = new Set(["local/wordlist.ts", "game/global.ts"]);
 
     const orphans = files
       .map(rel)
@@ -231,6 +234,7 @@ describe("namespace registry", () => {
       "content",
       "dynamicQrs",
       "forms",
+      "games",
       "ipLookup",
       "jobs",
       "library",

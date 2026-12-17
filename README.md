@@ -119,6 +119,29 @@ An endpoint the SDK does not wrap yet:
 const rows = await oms.http.get<{ id: string }[]>("/some/path");
 ```
 
+## Games
+
+A web game on the site unlocks achievements with one line and no credential:
+
+```ts
+import { unlock } from "@omelhorsite/sdk/game";
+
+unlock("primeira-pedra");
+```
+
+Without npm, the same bridge is `oms.js` (`window.OMS.unlock(...)`), which also
+works from Godot and Unity. A game's own server uses its key:
+
+```ts
+import { OmsGameServer } from "@omelhorsite/sdk";
+
+const game = new OmsGameServer({ key: env.OMS_GAME_KEY });
+await game.unlock(userId, "sal-gema");
+```
+
+Desktop games sign in with the device flow and the `games:play` scope, then
+`oms.games.play(slug)`. See [docs/games.md](./docs/games.md).
+
 ## Namespaces
 
 - `oms.auth` - OAuth: device grant, refresh, revoke, `whoami`. `decodeIdToken(idToken).sub` is the stable identifier; `email` is a contact and `email_verified` is often `false`, so never find or merge users by email.
@@ -132,6 +155,7 @@ const rows = await oms.http.get<{ id: string }[]>("/some/path");
 - `oms.search` - web, image, news and video search, and reading a page's text.
 - `oms.social` - direct messages, friends, group chats.
 - `oms.content` - blogs (several per account, public, unlisted or private with invited members; `oms.content.blogs.own` manages them), notifications, feedback, site status. `oms.content.notifications.unsubscribe(token)` honours the link at the foot of a notification email and needs no credential.
+- `oms.games` - games and achievements: the catalogue, play sessions, and publishing (builds, keys, achievements). `oms.admin.games` is the review queue.
 - `oms.tools` - media tools, each with its own daily quota.
 - `oms.jobs`, `oms.quotas` - background jobs and account limits.
 - `oms.tickets` - support tickets.

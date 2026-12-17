@@ -4,6 +4,7 @@ import { Resource } from "../../http";
 import { AuthorizedApplicationsNamespace } from "./authorizedApplications";
 import { AdminChestsNamespace } from "./chests";
 import { AdminEventAlertsNamespace } from "./eventAlerts";
+import { AdminGamesNamespace } from "./games";
 import { LinkedIdentitiesNamespace } from "./identities";
 import { AdminJobsNamespace } from "./jobs";
 import {
@@ -23,6 +24,7 @@ import { AdminVocalSeparationsNamespace } from "./vocalSeparations";
 export * from "./authorizedApplications";
 export * from "./chests";
 export * from "./eventAlerts";
+export * from "./games";
 export * from "./identities";
 export * from "./jobs";
 export * from "./llm";
@@ -86,6 +88,8 @@ export class AdminNamespace extends Resource {
   readonly notepads: AdminNotepadsNamespace;
   /** The Discord alert catalogue. **Administrators only.** */
   readonly eventAlerts: AdminEventAlertsNamespace;
+  /** The games review queue and moderation. **Administrators only.** */
+  readonly games: AdminGamesNamespace;
   /** Any account, admin-only fields included. */
   readonly users: AdminUsersNamespace;
   /** Language-model providers and their keys. **Administrators only.** */
@@ -110,6 +114,7 @@ export class AdminNamespace extends Resource {
     this.chests = new AdminChestsNamespace(http);
     this.notepads = new AdminNotepadsNamespace(http);
     this.eventAlerts = new AdminEventAlertsNamespace(http);
+    this.games = new AdminGamesNamespace(http);
     this.users = new AdminUsersNamespace(http);
     this.llmProviders = new AdminLlmProvidersNamespace(http);
     this.llmModels = new AdminLlmModelsNamespace(http);
