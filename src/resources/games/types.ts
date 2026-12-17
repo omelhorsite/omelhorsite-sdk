@@ -189,7 +189,7 @@ export interface GameSession {
 
 /** One processing step of a build. */
 export interface GameBuildCheck {
-  readonly name: "archive" | "index" | "engine" | "hashes" | "r2" | "magic" | "apk_cert" | "scan";
+  readonly name: "archive" | "index" | "engine" | "hashes" | "storage" | "magic" | "apk_cert" | "scan";
   readonly status: "pending" | "ok" | "failed";
   readonly detail: string;
 }
